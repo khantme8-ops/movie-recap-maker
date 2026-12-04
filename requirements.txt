@@ -3,4 +3,5 @@ flask-cors
 requests
 yt-dlp
 faster-whisper
+av==18.1.0
 edge-tts
