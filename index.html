@@ -34,12 +34,32 @@ button.go:disabled{opacity:.6}
 .out pre{background:#0b0d11;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:12px;color:#b7f5d8}
 .msg{padding:12px;border-radius:10px;background:#1f2430;font-size:14px;margin-bottom:10px}
 .small{color:var(--mute);font-size:12px;margin-top:18px;text-align:center}
+.nav{display:flex;gap:8px;margin:0 0 14px}
+.nav button{flex:1;padding:10px;border:1px solid var(--line);border-radius:10px;background:#181b22;color:var(--mute);font:inherit;cursor:pointer}
+.nav button.active{background:#29212a;border-color:var(--accent);color:#fff}
+.history{display:none;margin:14px 0}
+.history-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.history-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.history-card{min-width:0;background:#181b22;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.history-thumb{height:92px;background:linear-gradient(135deg,#29212a,#11151d);display:flex;align-items:center;justify-content:center;color:#ff7a83;font-size:30px}
+.history-info{padding:10px}
+.history-title{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history-meta{font-size:11px;color:var(--mute);margin:3px 0 8px}
+.history-actions{display:flex;gap:6px;flex-wrap:wrap}
+.history-actions button{flex:1;padding:6px 5px;border:1px solid var(--line);border-radius:7px;background:#101319;color:var(--text);font:inherit;font-size:11px}
+.empty-history{padding:22px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:12px;font-size:13px}
+.history-note{font-size:11px;color:var(--mute);margin:8px 0}
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>🎬 Movie Recap Maker</h1>
   <p class="sub">Movie link / video link ထည့်ပြီး recap ရွေးချယ်စရာတွေ ရွေးပါ</p>
+  <div class="nav">
+    <button type="button" id="homeTab" class="active">＋ New Recap</button>
+    <button type="button" id="historyTab">▣ History <span id="historyCount">0</span></button>
+  </div>
 
   <form id="f">
     <div class="card">
@@ -111,6 +131,12 @@ button.go:disabled{opacity:.6}
     <a id="dl" style="display:none;color:#34d399;font-weight:700" href="#">⬇ Download</a>
   </div>
 
+
+  <section class="history" id="historyPanel">
+    <div class="history-head"><strong>My Recaps</strong><button type="button" id="refreshHistory" style="background:none;border:0;color:var(--accent);font:inherit">Refresh ↻</button></div>
+    <div id="historyGrid" class="history-grid"></div>
+    <p class="history-note">History ကို ဒီ Browser / ဒီဖုန်းထဲမှာပဲ သိမ်းထားပါတယ်။ Browser data ဖျက်ရင် History ပျောက်နိုင်ပါတယ်။</p>
+  </section>
   <p class="small">မိမိပိုင်ဆိုင်တဲ့ / ခွင့်ပြုထားတဲ့ video တွေကိုသာ သုံးပါ</p>
 </div>
 
@@ -125,6 +151,79 @@ try { $("api").value = localStorage.getItem("api") || ""; } catch (e) {}
 
 const radio = n => document.querySelector(`input[name=${n}]:checked`).value;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const DB_NAME = "MovieRecapLocalDB";
+const DB_STORE = "recaps";
+function openHistoryDB(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open(DB_NAME,1);
+    req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE,{keyPath:"id"});};
+    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+  });
+}
+async function historyPut(item){
+  const db=await openHistoryDB();
+  return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).put(item);tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error);};});
+}
+async function historyAll(){
+  const db=await openHistoryDB();
+  return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readonly");const req=tx.objectStore(DB_STORE).getAll();req.onsuccess=()=>{db.close();resolve(req.result.sort((a,b)=>b.created-a.created));};req.onerror=()=>{db.close();reject(req.error);};});
+}
+async function historyDelete(id){
+  const db=await openHistoryDB();
+  return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).delete(id);tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error);};});
+}
+function showTab(which){
+  const history=which==="history";
+  $("f").style.display=history?"none":"block";
+  $("out").style.display=history?"none":$("out").style.display;
+  $("historyPanel").style.display=history?"block":"none";
+  $("homeTab").classList.toggle("active",!history);
+  $("historyTab").classList.toggle("active",history);
+  if(history)renderHistory();
+}
+$("homeTab").addEventListener("click",()=>showTab("home"));
+$("historyTab").addEventListener("click",()=>showTab("history"));
+$("refreshHistory").addEventListener("click",renderHistory);
+async function renderHistory(){
+  const grid=$("historyGrid");
+  try{
+    const items=await historyAll();
+    $("historyCount").textContent=items.length;
+    if(!items.length){grid.innerHTML='<div class="empty-history" style="grid-column:1/-1">သိမ်းထားတဲ့ Recap မရှိသေးပါ။<br>ပထမဆုံး Video တစ်ခု Generate လုပ်ပါ။</div>';return;}
+    grid.innerHTML="";
+    for(const item of items){
+      const card=document.createElement("article");card.className="history-card";
+      const thumb=document.createElement("div");thumb.className="history-thumb";thumb.textContent="▶";
+      const info=document.createElement("div");info.className="history-info";
+      const title=document.createElement("div");title.className="history-title";title.textContent=item.title||"Movie Recap";
+      const meta=document.createElement("div");meta.className="history-meta";meta.textContent=new Date(item.created).toLocaleString()+" · "+item.ratio;
+      const actions=document.createElement("div");actions.className="history-actions";
+      const watch=document.createElement("button");watch.textContent="Watch";watch.onclick=()=>playHistory(item.id);
+      const rename=document.createElement("button");rename.textContent="Rename";rename.onclick=async()=>{const name=prompt("Recap နာမည်အသစ်ထည့်ပါ",item.title||"Movie Recap");if(name&&name.trim()){item.title=name.trim();await historyPut(item);renderHistory();}};
+      const remove=document.createElement("button");remove.textContent="Delete";remove.onclick=async()=>{if(confirm("ဒီ History ကို ဖျက်မှာ သေချာပါသလား။")){await historyDelete(item.id);renderHistory();}};
+      actions.append(watch,rename,remove);info.append(title,meta,actions);card.append(thumb,info);grid.append(card);
+    }
+  }catch(err){grid.innerHTML='<div class="empty-history" style="grid-column:1/-1">History ဖွင့်မရပါ: '+String(err.message||err)+'</div>';}
+}
+async function playHistory(id){
+  const items=await historyAll();const item=items.find(x=>x.id===id);if(!item)return;
+  const old=$("historyPlayer");if(old)old.remove();
+  const player=document.createElement("div");player.id="historyPlayer";player.className="card";
+  const heading=document.createElement("strong");heading.textContent=item.title||"Movie Recap";
+  const video=document.createElement("video");video.controls=true;video.playsInline=true;video.style.cssText="width:100%;border-radius:10px;margin-top:10px";video.src=URL.createObjectURL(item.blob);
+  const close=document.createElement("button");close.textContent="Close";close.style.cssText="margin-top:8px;padding:8px 12px;background:#29212a;color:white;border:1px solid var(--line);border-radius:8px";close.onclick=()=>{URL.revokeObjectURL(video.src);player.remove();};
+  player.append(heading,video,close);$("historyPanel").prepend(player);video.play().catch(()=>{});
+}
+async function saveRecapLocally(id,base,job){
+  const response=await fetch(base+"/download/"+id);
+  if(!response.ok)throw new Error("Video ဖိုင်ကို သိမ်းမရပါ ("+response.status+")");
+  const blob=await response.blob();
+  if(!blob.size)throw new Error("Video ဖိုင်အလွတ်ဖြစ်နေပါတယ်");
+  const item={id,title:"Movie Recap "+new Date().toLocaleString(),created:Date.now(),ratio:job.aspect_ratio,blob};
+  await historyPut(item);
+  renderHistory();
+}
+
 
 $("f").addEventListener("submit", async e => {
   e.preventDefault();
@@ -158,6 +257,9 @@ $("f").addEventListener("submit", async e => {
       if (s.done) {
         vid.src = base + "/download/" + d.id; vid.style.display = "block";
         dl.href = base + "/download/" + d.id + "?dl=1"; dl.style.display = "inline-block";
+        msg.textContent = "ပြီးပါပြီ။ History ထဲမှာ သိမ်းနေပါတယ်...";
+        try { await saveRecapLocally(d.id, base, job); msg.textContent = "အောင်မြင်ပါပြီ။ Video ကို History ထဲမှာ သိမ်းပြီးပါပြီ။"; }
+        catch (saveErr) { msg.textContent = "Video ထုတ်ပြီးပါပြီ၊ ဒါပေမဲ့ History ထဲသိမ်းမရပါ: " + saveErr.message; }
         break;
       }
     }
