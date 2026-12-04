@@ -1,0 +1,6 @@
+Flask
+flask-cors
+requests
+yt-dlp
+faster-whisper
+edge-tts
