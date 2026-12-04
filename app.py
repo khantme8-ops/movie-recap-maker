@@ -41,7 +41,7 @@ def get_whisper():
     if MODEL is None:
         with MODEL_LOCK:
             if MODEL is None:
-                MODEL = WhisperModel("small", device="cpu", compute_type="int8")
+                MODEL = WhisperModel("base", device="cpu", compute_type="int8")
     return MODEL
 
 
