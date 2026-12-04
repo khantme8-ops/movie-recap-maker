@@ -2,272 +2,245 @@
 <html lang="my">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Movie Recap Maker</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Recap Studio — AI Movie Recap Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
 <style>
-:root{--bg:#0f1115;--card:#181b22;--line:#2a2f3a;--text:#eef0f4;--mute:#9aa3b2;--accent:#ff4d5a;--ok:#34d399}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans Myanmar',system-ui,sans-serif;line-height:1.7}
-.wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:24px;margin:8px 0 4px}
-.sub{color:var(--mute);margin:0 0 20px;font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-label.t{display:block;font-weight:600;margin-bottom:8px;font-size:15px}
-input[type=url],select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0f1115;color:var(--text);font:inherit;font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips input{display:none}
-.chips label{padding:8px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:14px;color:var(--mute)}
-.chips input:checked+label{background:var(--accent);border-color:var(--accent);color:#fff}
-.row{display:flex;align-items:center;justify-content:space-between;padding:6px 0}
-.sw{position:relative;width:46px;height:26px}
-.sw input{opacity:0;width:0;height:0}
-.sw span{position:absolute;inset:0;background:var(--line);border-radius:999px;transition:.2s}
-.sw span:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
-.sw input:checked+span{background:var(--ok)}
-.sw input:checked+span:before{transform:translateX(20px)}
-input[type=range]{width:100%;accent-color:var(--accent)}
-.val{color:var(--accent);font-weight:700}
-button.go{width:100%;padding:15px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
-button.go:disabled{opacity:.6}
-.out{display:none;margin-top:14px}
-.out pre{background:#0b0d11;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:12px;color:#b7f5d8}
-.msg{padding:12px;border-radius:10px;background:#1f2430;font-size:14px;margin-bottom:10px}
-.small{color:var(--mute);font-size:12px;margin-top:18px;text-align:center}
-.nav{display:flex;gap:8px;margin:0 0 14px}
-.nav button{flex:1;padding:10px;border:1px solid var(--line);border-radius:10px;background:#181b22;color:var(--mute);font:inherit;cursor:pointer}
-.nav button.active{background:#29212a;border-color:var(--accent);color:#fff}
-.history{display:none;margin:14px 0}
-.history-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.history-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.history-card{min-width:0;background:#181b22;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.history-thumb{height:92px;background:linear-gradient(135deg,#29212a,#11151d);display:flex;align-items:center;justify-content:center;color:#ff7a83;font-size:30px}
-.history-info{padding:10px}
-.history-title{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.history-meta{font-size:11px;color:var(--mute);margin:3px 0 8px}
-.history-actions{display:flex;gap:6px;flex-wrap:wrap}
-.history-actions button{flex:1;padding:6px 5px;border:1px solid var(--line);border-radius:7px;background:#101319;color:var(--text);font:inherit;font-size:11px}
-.empty-history{padding:22px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:12px;font-size:13px}
-.history-note{font-size:11px;color:var(--mute);margin:8px 0}
-
+:root{--bg:#080d19;--panel:#0e1627;--panel2:#121d32;--panel3:#17243b;--line:#22314b;--text:#edf3ff;--muted:#8d9bb3;--blue:#6c8cff;--cyan:#53d7e8;--green:#3dd6a0;--red:#ff6b7d;--amber:#f4bd62;--shadow:0 18px 50px #0005;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#1a2c52 0,transparent 42%),var(--bg);color:var(--text);font-family:'DM Sans','Noto Sans Myanmar',system-ui,sans-serif;line-height:1.55}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:#0a1120ed;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;z-index:30;backdrop-filter:blur(18px)}.brand{display:flex;align-items:center;gap:11px;padding:2px 9px 26px}.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#7190ff,#49d6e4);display:grid;place-items:center;color:#07101d;box-shadow:0 8px 24px #597bff44}.brand-name{font-weight:800;font-size:17px;letter-spacing:-.5px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}.nav-label{font-size:10px;letter-spacing:1.5px;color:#63738e;font-weight:800;padding:14px 12px 8px;text-transform:uppercase}.nav{display:grid;gap:4px}.nav-btn{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:1px solid transparent;background:transparent;color:#9aa9c1;border-radius:11px;text-align:left;font-size:13px;font-weight:600;transition:.18s}.nav-btn i{width:17px;height:17px}.nav-btn:hover{background:#16233a;color:#fff}.nav-btn.active{background:linear-gradient(100deg,#263b67,#182c4b);border-color:#3c5687;color:#fff;box-shadow:inset 3px 0 #7c9bff}.nav-count{margin-left:auto;font-size:10px;padding:2px 7px;border-radius:20px;background:#243754;color:#b8c9e8}.sidebar-bottom{margin-top:auto}.plan-card{padding:14px;border:1px solid #2a4166;border-radius:14px;background:linear-gradient(145deg,#172b4b,#111c31);margin:12px 3px}.plan-card strong{font-size:12px}.plan-card p{font-size:11px;color:var(--muted);margin:5px 0 12px}.plan-link{border:0;background:#dce8ff;color:#10203b;border-radius:8px;padding:8px 10px;font-size:11px;font-weight:800;width:100%}.user-mini{display:flex;align-items:center;gap:10px;padding:15px 8px 0;border-top:1px solid var(--line);margin-top:12px}.avatar{width:33px;height:33px;border-radius:11px;background:linear-gradient(135deg,#d5a4ff,#6b8dff);display:grid;place-items:center;color:#151b31;font-weight:800}.user-meta{min-width:0}.user-meta b{font-size:12px;display:block}.user-meta span{font-size:10px;color:var(--muted)}.main{margin-left:250px;min-height:100vh}.topbar{height:72px;border-bottom:1px solid #1e2a40;background:#0b1220bd;backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:20}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--text)}.top-actions{display:flex;align-items:center;gap:10px}.icon-btn{width:37px;height:37px;border:1px solid var(--line);border-radius:11px;background:#121d30;color:#b6c4dc;display:grid;place-items:center}.icon-btn:hover{border-color:#5a75ad;color:white}.status-pill{display:flex;align-items:center;gap:7px;border:1px solid #235a4b;background:#102b29;color:#77e2bd;padding:7px 10px;border-radius:30px;font-size:10px;font-weight:700}.dot{width:7px;height:7px;background:#48dfa9;border-radius:50%;box-shadow:0 0 12px #48dfa9}.content{max-width:1500px;padding:32px 34px 60px;margin:auto}.page{display:none;animation:fade .2s ease}.page.active{display:block}@keyframes fade{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:25px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:#7f9dff;font-weight:800;margin-bottom:8px}.page-head h1{font-size:27px;letter-spacing:-.8px;margin:0 0 5px}.page-head p{color:var(--muted);font-size:13px;margin:0}.btn{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#17243a;color:#dce7fa;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:8px}.btn:hover{border-color:#6c8cff;background:#1c2d4a}.btn.primary{background:linear-gradient(110deg,#6d8cff,#4fbbd8);border:0;color:#081323;box-shadow:0 8px 25px #6487ff2b}.btn.primary:hover{filter:brightness(1.08)}.btn.ghost{background:transparent}.btn.danger{color:#ff9aa5}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.stat-card,.panel,.feature-card{border:1px solid var(--line);background:linear-gradient(145deg,#111c30,#0d1627);border-radius:var(--radius);box-shadow:0 10px 30px #0002}.stat-card{padding:18px;position:relative;overflow:hidden}.stat-card:after{content:'';position:absolute;width:90px;height:90px;border-radius:50%;background:#6c8cff0b;right:-25px;top:-25px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.stat-icon{width:34px;height:34px;border-radius:10px;background:#1c3155;color:#8eaaff;display:grid;place-items:center}.stat-number{font-size:27px;font-weight:800;letter-spacing:-1px;margin:12px 0 2px}.stat-foot{font-size:10px;color:#8292ab}.dashboard-grid{grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr)}.panel{padding:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px;gap:10px}.panel-head h3{margin:0;font-size:14px}.panel-head p{margin:3px 0 0;font-size:11px;color:var(--muted)}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-action{padding:17px;border-radius:14px;border:1px solid var(--line);background:#111d31;text-align:left;color:var(--text);min-height:116px}.quick-action:hover{border-color:#6486d6;transform:translateY(-2px)}.quick-action i{color:#8ca6ff;width:20px;height:20px}.quick-action b{display:block;font-size:12px;margin:13px 0 3px}.quick-action span{font-size:10px;color:var(--muted)}.activity-empty{padding:26px 10px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed #2a3a55;border-radius:12px}.activity-empty i{display:block;margin:0 auto 9px;color:#6f88b4}.workspace{grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);align-items:start}.form-panel{padding:22px}.form-section{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid #22314a}.form-section:last-child{border:0;margin:0;padding:0}.section-title{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:800;margin-bottom:14px}.section-title i{color:#8da8ff;width:17px}.field{margin-bottom:13px}.field:last-child{margin-bottom:0}.field label{display:block;font-size:11px;color:#b9c6dc;font-weight:700;margin-bottom:7px}.input,.select,.textarea{width:100%;border:1px solid #293954;border-radius:10px;background:#091222;color:#edf3ff;padding:12px 13px;outline:none;font-size:12px}.input:focus,.select:focus,.textarea:focus{border-color:#718fff;box-shadow:0 0 0 3px #6d8cff1c}.textarea{min-height:85px;resize:vertical}.hint{font-size:10px;color:#73839e;margin-top:6px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice-row{display:flex;flex-wrap:wrap;gap:7px}.choice{position:relative}.choice input{position:absolute;opacity:0;pointer-events:none}.choice label{display:block;border:1px solid #2a3a55;border-radius:9px;padding:8px 11px;color:#9baac2;font-size:11px;cursor:pointer}.choice input:checked+label{border-color:#7895ff;background:#24385d;color:#fff}.switch-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;color:#c4cee0;font-size:11px}.switch{appearance:none;width:37px;height:21px;background:#34435b;border-radius:30px;position:relative;cursor:pointer;transition:.2s}.switch:before{content:'';position:absolute;width:15px;height:15px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}.switch:checked{background:#5f8bff}.switch:checked:before{left:19px}.range-row{display:flex;justify-content:space-between;font-size:11px;color:#b9c6dc;margin-bottom:6px}.range{width:100%;accent-color:#7c9aff}.side-card{padding:18px;margin-bottom:14px}.side-card h3{font-size:13px;margin:0 0 7px}.side-card p{font-size:11px;color:var(--muted);margin:0}.step-list{display:grid;gap:14px;margin-top:16px}.step{display:flex;gap:10px;align-items:flex-start}.step-num{width:23px;height:23px;flex:none;border-radius:8px;background:#243858;color:#9db4ff;display:grid;place-items:center;font-size:10px;font-weight:800}.step b{font-size:11px;display:block}.step span{font-size:10px;color:var(--muted)}.result-box{display:none;margin-top:16px;padding:15px;border:1px solid #315d59;background:#102522;border-radius:12px;font-size:12px;color:#a8f0d7}.result-box video{width:100%;border-radius:10px;margin-top:12px}.result-box a{color:#7ee6bd;font-weight:800;display:inline-block;margin-top:9px}.progress-track{height:5px;background:#253650;border-radius:20px;overflow:hidden;margin-top:10px}.progress-track span{display:block;width:35%;height:100%;background:linear-gradient(90deg,#6c8cff,#53d7e8);border-radius:20px;animation:progress 1.5s infinite alternate}@keyframes progress{to{width:88%}}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.search{position:relative;flex:1;min-width:180px}.search i{position:absolute;left:12px;top:11px;color:#7486a3;width:15px}.search input{padding-left:36px}.table-wrap{overflow:auto}.data-table{width:100%;border-collapse:collapse;min-width:540px}.data-table th{text-align:left;font-size:10px;color:#788aa6;font-weight:700;padding:11px;border-bottom:1px solid var(--line)}.data-table td{padding:13px 11px;border-bottom:1px solid #1c2a40;font-size:11px;color:#bdc9dc}.data-table tr:last-child td{border:0}.table-empty{text-align:center!important;padding:38px!important;color:#8292ab!important}.status-tag{padding:4px 8px;border-radius:20px;background:#17352f;color:#77e2bd;font-size:9px;font-weight:800}.history-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.history-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#111b2c}.history-thumb{height:135px;background:radial-gradient(circle at 50% 20%,#344a78,#18253e 60%,#10192a);display:grid;place-items:center;color:#9db4ff}.history-thumb i{width:34px;height:34px}.history-info{padding:13px}.history-title{font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.history-meta{font-size:10px;color:var(--muted);margin:5px 0 11px}.history-actions{display:flex;gap:6px}.history-actions button{flex:1;padding:7px 5px;background:#18263d;border:1px solid #2b3c58;border-radius:8px;color:#c8d5eb;font-size:10px}.history-actions button:hover{border-color:#7794ef}.empty{grid-column:1/-1;padding:40px 15px;border:1px dashed #31425e;border-radius:14px;text-align:center;color:#8392aa;font-size:12px}.empty i{display:block;margin:0 auto 10px;width:28px;height:28px}.feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.feature-card{padding:20px}.feature-card .feature-icon{width:40px;height:40px;border-radius:12px;background:#1d3154;color:#8eabff;display:grid;place-items:center;margin-bottom:15px}.feature-card h3{font-size:13px;margin:0 0 6px}.feature-card p{font-size:11px;color:var(--muted);margin:0 0 15px}.feature-card .btn{font-size:10px;padding:7px 10px}.api-layout{grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr)}.code{background:#070d18;border:1px solid #253550;border-radius:12px;padding:16px;overflow:auto;color:#b5d1ff;font:11px/1.7 ui-monospace,monospace;white-space:pre}.endpoint{display:flex;align-items:center;gap:9px;padding:11px;border-bottom:1px solid #21314a;font-size:11px}.endpoint:last-child{border:0}.method{font-size:9px;font-weight:900;color:#79e1b7;background:#17382f;padding:4px 6px;border-radius:5px}.method.get{color:#93b2ff;background:#1b2e51}.endpoint code{color:#d9e5f8}.endpoint span:last-child{margin-left:auto;color:#7e8da6;font-size:10px}.settings-grid{grid-template-columns:220px minmax(0,1fr)}.settings-menu{display:grid;gap:5px}.settings-menu button{text-align:left;padding:10px;border:0;border-radius:9px;background:transparent;color:#9baac1;font-size:11px}.settings-menu button.active{background:#1d2f4d;color:#fff}.setting-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #203049;gap:15px}.setting-row:last-child{border:0}.setting-row b{font-size:11px;display:block}.setting-row span{font-size:10px;color:var(--muted)}.toast{position:fixed;right:22px;bottom:22px;padding:12px 16px;border:1px solid #3b5a84;border-radius:11px;background:#14233b;color:#e8f0ff;font-size:11px;box-shadow:var(--shadow);z-index:100;display:none}.mobile-menu{display:none}.mobile-overlay{display:none}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.history-grid{grid-template-columns:repeat(2,1fr)}.feature-grid{grid-template-columns:repeat(2,1fr)}.content{padding:26px 22px 50px}.topbar{padding:0 22px}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.22s;width:260px}.sidebar.open{transform:translateX(0)}.mobile-overlay.show{display:block;position:fixed;inset:0;background:#0009;z-index:25}.main{margin-left:0}.mobile-menu{display:grid}.topbar{height:62px;padding:0 15px}.content{padding:23px 14px 45px}.page-head{align-items:flex-start;flex-direction:column}.page-head h1{font-size:23px}.dashboard-grid,.workspace,.api-layout{grid-template-columns:1fr}.settings-grid{grid-template-columns:1fr}.settings-menu{grid-template-columns:repeat(3,1fr)}.settings-menu button{font-size:10px;padding:8px}.feature-grid{grid-template-columns:1fr 1fr}.history-grid{grid-template-columns:1fr 1fr}.status-pill{display:none}}
+@media(max-width:430px){.stats{gap:9px}.stat-card{padding:13px}.stat-number{font-size:22px}.quick-grid,.two-col{grid-template-columns:1fr}.feature-grid,.history-grid{grid-template-columns:1fr}.top-actions{gap:6px}.page-head .btn{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>🎬 Movie Recap Maker</h1>
-  <p class="sub">Movie link / video link ထည့်ပြီး recap ရွေးချယ်စရာတွေ ရွေးပါ</p>
-  <div class="nav">
-    <button type="button" id="homeTab" class="active">＋ New Recap</button>
-    <button type="button" id="historyTab">▣ History <span id="historyCount">0</span></button>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark"><i data-lucide="clapperboard"></i></div><div><div class="brand-name">Recap Studio</div><div class="brand-sub">Creator Platform</div></div></div>
+  <div class="nav-label">Workspace</div>
+  <nav class="nav">
+    <button class="nav-btn active" data-page="dashboard"><i data-lucide="layout-dashboard"></i>Overview</button>
+    <button class="nav-btn" data-page="creator"><i data-lucide="wand-sparkles"></i>Recap Creator</button>
+    <button class="nav-btn" data-page="projects"><i data-lucide="folder-kanban"></i>My Projects<span class="nav-count" id="projectCount">0</span></button>
+    <button class="nav-btn" data-page="history"><i data-lucide="clapperboard"></i>Recap Library<span class="nav-count" id="historyCount">0</span></button>
+    <button class="nav-btn" data-page="templates"><i data-lucide="layers"></i>Templates</button>
+  </nav>
+  <div class="nav-label">Developer Tools</div>
+  <nav class="nav">
+    <button class="nav-btn" data-page="api"><i data-lucide="code-2"></i>API Center</button>
+    <button class="nav-btn" data-page="analytics"><i data-lucide="chart-no-axes-combined"></i>Analytics</button>
+  </nav>
+  <div class="nav-label">System</div>
+  <nav class="nav"><button class="nav-btn" data-page="settings"><i data-lucide="settings-2"></i>Settings</button></nav>
+  <div class="sidebar-bottom">
+    <div class="plan-card"><strong><i data-lucide="sparkles" style="width:13px;vertical-align:middle"></i> Creator Workspace</strong><p>သင့်ရဲ့ Recap Project တွေကို တစ်နေရာတည်းမှာ စီမံပါ။</p><button class="plan-link" data-go="creator">Create a recap →</button></div>
+    <div class="user-mini"><div class="avatar">HM</div><div class="user-meta"><b>Creator Account</b><span>Personal workspace</span></div></div>
   </div>
-
-  <form id="f">
-    <div class="card">
-      <label class="t" for="link">Movie / Video link</label>
-      <input type="url" id="link" placeholder="https://..." required>
-    </div>
-
-    <div class="card">
-      <label class="t">Recap အရှည်</label>
-      <div class="chips" id="length">
-        <input type="radio" name="length" id="l5" value="5"><label for="l5">၅ မိနစ်</label>
-        <input type="radio" name="length" id="l10" value="10" checked><label for="l10">၁၀ မိနစ်</label>
-        <input type="radio" name="length" id="l15" value="15"><label for="l15">၁၅ မိနစ်</label>
-        <input type="radio" name="length" id="l20" value="20"><label for="l20">၂၀ မိနစ်</label>
-      </div>
-    </div>
-
-    <div class="card">
-      <label class="t">ဘာသာစကား</label>
-      <select id="lang">
-        <option value="my" selected>မြန်မာ</option>
-        <option value="en">English</option>
-      </select>
-    </div>
-
-    <div class="card">
-      <label class="t">အသံ</label>
-      <div class="chips">
-        <input type="radio" name="voice" id="v1" value="my-MM-ThihaNeural" checked><label for="v1">ကျားအသံ (သီဟ)</label>
-        <input type="radio" name="voice" id="v2" value="my-MM-NilarNeural"><label for="v2">မအသံ (နီလာ)</label>
-      </div>
-      <div style="margin-top:14px">
-        <label class="t" for="speed">အသံအမြန်နှုန်း: <span class="val" id="speedVal">0%</span></label>
-        <input type="range" id="speed" min="-20" max="30" step="5" value="0">
-      </div>
-    </div>
-
-    <div class="card">
-      <label class="t">ပြောပုံစတိုင်</label>
-      <div class="chips">
-        <input type="radio" name="style" id="s1" value="normal" checked><label for="s1">ပုံမှန်</label>
-        <input type="radio" name="style" id="s2" value="thriller"><label for="s2">စိတ်လှုပ်ရှားဖွယ်</label>
-        <input type="radio" name="style" id="s3" value="funny"><label for="s3">ဟာသ</label>
-        <input type="radio" name="style" id="s4" value="emotional"><label for="s4">ဝမ်းနည်းဖွယ်</label>
-      </div>
-    </div>
-
-    <div class="card">
-      <label class="t">Video ပုံစံ</label>
-      <div class="chips">
-        <input type="radio" name="ratio" id="r1" value="16:9" checked><label for="r1">16:9 (YouTube)</label>
-        <input type="radio" name="ratio" id="r2" value="9:16"><label for="r2">9:16 (TikTok/Reels)</label>
-      </div>
-      <div class="row" style="margin-top:12px"><span>စာတန်းထိုး ထည့်မယ်</span><label class="sw"><input type="checkbox" id="subs" checked><span></span></label></div>
-      <div class="row"><span>နောက်ခံ ဂီတ ထည့်မယ်</span><label class="sw"><input type="checkbox" id="music"><span></span></label></div>
-    </div>
-
-    <div class="card">
-      <label class="t" for="api">Backend link (Colab ကပေးတဲ့ link)</label>
-      <input type="url" id="api" placeholder="https://xxxx.trycloudflare.com">
-    </div>
-
-    <button class="go" id="btn" type="submit">Recap ထုတ်မယ်</button>
-  </form>
-
-  <div class="out" id="out">
-    <div class="msg" id="msg"></div>
-    <video id="vid" controls playsinline style="display:none;width:100%;border-radius:10px;margin-bottom:10px"></video>
-    <a id="dl" style="display:none;color:#34d399;font-weight:700" href="#">⬇ Download</a>
+</aside>
+<div class="mobile-overlay" id="overlay"></div>
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:13px"><button class="icon-btn mobile-menu" id="menuBtn"><i data-lucide="menu"></i></button><div class="crumb">Workspace <span style="color:#52627b">/</span> <b id="crumb">Overview</b></div></div>
+  <div class="top-actions"><div class="status-pill"><span class="dot"></span> Studio ready</div><button class="icon-btn" id="topApi" title="API Center"><i data-lucide="plug-zap"></i></button><button class="icon-btn" id="topSettings" title="Settings"><i data-lucide="settings"></i></button></div>
+</header>
+<div class="content">
+<section class="page active" id="page-dashboard">
+  <div class="page-head"><div><div class="eyebrow">Your creative command center</div><h1>Welcome to Recap Studio</h1><p>AI Movie Recap workflow ကို တစ်နေရာတည်းကနေ စီမံခန့်ခွဲပါ။</p></div><button class="btn primary" data-go="creator"><i data-lucide="plus"></i> Create new recap</button></div>
+  <div class="grid stats">
+    <div class="stat-card"><div class="stat-top">Total Recaps <span class="stat-icon"><i data-lucide="clapperboard"></i></span></div><div class="stat-number" id="statRecaps">0</div><div class="stat-foot">Your saved recap library</div></div>
+    <div class="stat-card"><div class="stat-top">Projects <span class="stat-icon"><i data-lucide="folder"></i></span></div><div class="stat-number" id="statProjects">0</div><div class="stat-foot">Saved creator projects</div></div>
+    <div class="stat-card"><div class="stat-top">API Connection <span class="stat-icon"><i data-lucide="network"></i></span></div><div class="stat-number" id="statApi" style="font-size:18px">Not tested</div><div class="stat-foot" id="statApiHint">Connect your backend</div></div>
+    <div class="stat-card"><div class="stat-top">Workspace <span class="stat-icon"><i data-lucide="shield-check"></i></span></div><div class="stat-number" style="font-size:18px">Personal</div><div class="stat-foot">Browser-based workspace</div></div>
   </div>
+  <div class="grid dashboard-grid">
+    <div class="panel"><div class="panel-head"><div><h3>Quick Actions</h3><p>Start a new task or manage your content</p></div><i data-lucide="zap" style="color:#8eaaff"></i></div><div class="grid quick-grid">
+      <button class="quick-action" data-go="creator"><i data-lucide="wand-sparkles"></i><b>AI Recap Creator</b><span>Generate a movie recap from a video link.</span></button>
+      <button class="quick-action" data-go="projects"><i data-lucide="folder-plus"></i><b>Manage Projects</b><span>Organize your saved creator projects.</span></button>
+      <button class="quick-action" data-go="api"><i data-lucide="code-2"></i><b>API Center</b><span>Connect backend and view API routes.</span></button>
+      <button class="quick-action" data-go="templates"><i data-lucide="panels-top-left"></i><b>Explore Templates</b><span>Apply a ready-made recap preset.</span></button>
+    </div></div>
+    <div class="panel"><div class="panel-head"><div><h3>Recent Activity</h3><p>Latest workspace updates</p></div><button class="btn ghost" data-go="history">View library</button></div><div id="recentActivity" class="activity-empty"><i data-lucide="clock-3"></i>No recap activity yet.<br>Your generated videos will appear here.</div></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><div class="panel-head"><div><h3>Platform Modules</h3><p>Creator tools and developer workspace</p></div><span class="status-tag">Workspace active</span></div><div class="grid feature-grid">
+    <div class="feature-card"><div class="feature-icon"><i data-lucide="film"></i></div><h3>Recap Studio</h3><p>Configure language, narration, pacing, format and subtitles.</p><button class="btn" data-go="creator">Open creator <i data-lucide="arrow-up-right"></i></button></div>
+    <div class="feature-card"><div class="feature-icon"><i data-lucide="library"></i></div><h3>Content Library</h3><p>Watch, rename and remove your saved recap videos.</p><button class="btn" data-go="history">Open library <i data-lucide="arrow-up-right"></i></button></div>
+    <div class="feature-card"><div class="feature-icon"><i data-lucide="braces"></i></div><h3>Developer API</h3><p>Backend health check, endpoint reference and request example.</p><button class="btn" data-go="api">Open API center <i data-lucide="arrow-up-right"></i></button></div>
+  </div></div>
+</section>
 
+<section class="page" id="page-creator">
+  <div class="page-head"><div><div class="eyebrow">AI production workspace</div><h1>Recap Creator</h1><p>Video source တစ်ခုကနေ narration ပါတဲ့ recap video ဖန်တီးပါ။</p></div><span class="status-pill"><span class="dot"></span> Creator ready</span></div>
+  <div class="grid workspace">
+    <form class="panel form-panel" id="recapForm">
+      <div class="form-section"><div class="section-title"><i data-lucide="link-2"></i> Video Source</div><div class="field"><label for="videoLink">Movie / Video URL</label><input class="input" id="videoLink" type="url" placeholder="https://youtube.com/watch?v=..." required><div class="hint">သင်ပိုင်ဆိုင်သော သို့မဟုတ် အသုံးပြုခွင့်ရှိသော video link ကိုသာ ထည့်ပါ။</div></div></div>
+      <div class="form-section"><div class="section-title"><i data-lucide="sliders-horizontal"></i> Recap Configuration</div><div class="two-col">
+        <div class="field"><label>Recap Duration</label><div class="choice-row"><div class="choice"><input type="radio" name="length" id="len5" value="5"><label for="len5">5 min</label></div><div class="choice"><input type="radio" name="length" id="len10" value="10" checked><label for="len10">10 min</label></div><div class="choice"><input type="radio" name="length" id="len15" value="15"><label for="len15">15 min</label></div><div class="choice"><input type="radio" name="length" id="len20" value="20"><label for="len20">20 min</label></div></div></div>
+        <div class="field"><label for="language">Narration Language</label><select class="select" id="language"><option value="my">မြန်မာ (Myanmar)</option><option value="en">English</option></select></div>
+      </div>
+      <div class="two-col"><div class="field"><label>Voice Profile</label><div class="choice-row"><div class="choice"><input type="radio" name="voice" id="voiceMale" value="my-MM-ThihaNeural" checked><label for="voiceMale">Male · Thiha</label></div><div class="choice"><input type="radio" name="voice" id="voiceFemale" value="my-MM-NilarNeural"><label for="voiceFemale">Female · Nilar</label></div></div></div>
+        <div class="field"><label>Storytelling Tone</label><select class="select" id="style"><option value="normal">Cinematic narrator</option><option value="thriller">Thriller / Suspense</option><option value="funny">Light & humorous</option><option value="emotional">Emotional story</option></select></div></div>
+      <div class="field"><div class="range-row"><label for="speed">Voice Speed</label><b id="speedValue">0%</b></div><input class="range" type="range" id="speed" min="-20" max="30" step="5" value="0"></div>
+      </div>
+      <div class="form-section"><div class="section-title"><i data-lucide="monitor-play"></i> Video Output</div><div class="field"><label>Aspect Ratio</label><div class="choice-row"><div class="choice"><input type="radio" name="ratio" id="ratioWide" value="16:9" checked><label for="ratioWide">16:9 · YouTube</label></div><div class="choice"><input type="radio" name="ratio" id="ratioTall" value="9:16"><label for="ratioTall">9:16 · Shorts / Reels</label></div></div></div>
+      <div class="two-col"><div class="switch-row"><span>Burn subtitles into video</span><input class="switch" type="checkbox" id="subtitles" checked></div><div class="switch-row"><span>Background music</span><input class="switch" type="checkbox" id="backgroundMusic"></div></div></div>
+      <div class="form-section"><div class="section-title"><i data-lucide="server"></i> Backend Connection</div><div class="field"><label for="backendUrl">Backend API Base URL</label><input class="input" id="backendUrl" type="url" placeholder="https://your-backend.example.com"><div class="hint">API Center မှာလည်း Backend URL ကို ပြင်ဆင်နိုင်ပါတယ်။</div></div></div>
+      <button class="btn primary" id="generateBtn" type="submit" style="width:100%;justify-content:center;padding:13px"><i data-lucide="sparkles"></i> Generate Movie Recap</button>
+      <div class="result-box" id="resultBox"><div id="resultMessage">Preparing your recap…</div><div class="progress-track" id="progressTrack"><span></span></div><video id="resultVideo" controls playsinline style="display:none"></video><a id="downloadLink" href="#" style="display:none">Download generated video ↓</a></div>
+    </form>
+    <div><div class="panel side-card"><h3><i data-lucide="workflow" style="width:15px;vertical-align:middle;color:#8eaaff"></i> Production Pipeline</h3><p>Your backend handles the processing stages.</p><div class="step-list"><div class="step"><div class="step-num">01</div><div><b>Source download</b><span>Fetch the selected video.</span></div></div><div class="step"><div class="step-num">02</div><div><b>Audio transcription</b><span>Convert speech into text.</span></div></div><div class="step"><div class="step-num">03</div><div><b>AI story generation</b><span>Create the recap narration.</span></div></div><div class="step"><div class="step-num">04</div><div><b>Voice synthesis</b><span>Generate selected narrator audio.</span></div></div><div class="step"><div class="step-num">05</div><div><b>Video rendering</b><span>Compose video, voice and subtitles.</span></div></div></div></div>
+    <div class="panel side-card"><h3>Creator Notes</h3><p>Long videos may take longer and require sufficient backend memory, CPU and storage. Keep this page open while your current backend job is processing.</p></div>
+    <div class="panel side-card"><h3>Need API setup?</h3><p>Connect your backend and check its health status before generating.</p><button class="btn" data-go="api" style="margin-top:13px">Open API Center <i data-lucide="arrow-up-right"></i></button></div></div>
+  </div>
+</section>
 
-  <section class="history" id="historyPanel">
-    <div class="history-head"><strong>My Recaps</strong><button type="button" id="refreshHistory" style="background:none;border:0;color:var(--accent);font:inherit">Refresh ↻</button></div>
-    <div id="historyGrid" class="history-grid"></div>
-    <p class="history-note">History ကို ဒီ Browser / ဒီဖုန်းထဲမှာပဲ သိမ်းထားပါတယ်။ Browser data ဖျက်ရင် History ပျောက်နိုင်ပါတယ်။</p>
-  </section>
-  <p class="small">မိမိပိုင်ဆိုင်တဲ့ / ခွင့်ပြုထားတဲ့ video တွေကိုသာ သုံးပါ</p>
+<section class="page" id="page-projects">
+  <div class="page-head"><div><div class="eyebrow">Creator workspace</div><h1>My Projects</h1><p>သင့်ရဲ့ Recap အလုပ်တွေကို project အလိုက် စုစည်းထားပါ။</p></div><button class="btn primary" id="newProject"><i data-lucide="plus"></i> New project</button></div>
+  <div class="toolbar"><div class="search"><i data-lucide="search"></i><input class="input" id="projectSearch" placeholder="Search projects..."></div><span class="status-tag" id="projectTotal">0 projects</span></div>
+  <div class="grid feature-grid" id="projectGrid"><div class="empty"><i data-lucide="folder-open"></i>No projects yet. Create your first project.</div></div>
+</section>
+
+<section class="page" id="page-history">
+  <div class="page-head"><div><div class="eyebrow">Your generated content</div><h1>Recap Library</h1><p>Generated videos ကို ကြည့်ရှု၊ နာမည်ပြောင်း၊ ဖျက်နိုင်ပါတယ်။</p></div><button class="btn" id="refreshHistory"><i data-lucide="refresh-cw"></i> Refresh library</button></div>
+  <div class="toolbar"><div class="search"><i data-lucide="search"></i><input class="input" id="historySearch" placeholder="Search saved recaps..."></div><span class="status-tag" id="historyTotal">0 recaps</span></div>
+  <div class="grid history-grid" id="historyGrid"><div class="empty"><i data-lucide="film"></i>Your saved recaps will appear here.</div></div>
+  <div id="historyPlayer" class="panel" style="display:none;margin-top:18px"></div>
+  <p class="hint" style="margin-top:13px">Library ကို လက်ရှိ browser ရဲ့ IndexedDB ထဲမှာ သိမ်းထားပါတယ်။ Browser data ရှင်းလင်းပါက ဖိုင်များ ပျောက်နိုင်ပါတယ်။</p>
+</section>
+
+<section class="page" id="page-templates">
+  <div class="page-head"><div><div class="eyebrow">Creative presets</div><h1>Recap Templates</h1><p>သင့် video ရဲ့ mood နဲ့ platform အလိုက် preset တစ်ခု ရွေးပါ။</p></div></div>
+  <div class="grid feature-grid">
+    <div class="feature-card"><div class="feature-icon"><i data-lucide="clapperboard"></i></div><h3>Cinematic Story</h3><p>ပုံမှန် narrator tone၊ 16:9 YouTube format၊ 10-minute recap။</p><button class="btn apply-template" data-style="normal" data-ratio="16:9" data-length="10">Use template <i data-lucide="arrow-right"></i></button></div>
+    <div class="feature-card"><div class="feature-icon"><i data-lucide="flame"></i></div><h3>Thriller Breakdown</h3><p>Suspense tone၊ 16:9 format၊ 10-minute recap။</p><button class="btn apply-template" data-style="thriller" data-ratio="16:9" data-length="10">Use template <i data-lucide="arrow-right"></i></button></div>
+    <div class="feature-card"><div class="feature-icon"><i data-lucide="smartphone"></i></div><h3>Short-form Vertical</h3><p>Vertical 9:16 format၊ 5-minute recap အတွက် preset။</p><button class="btn apply-template" data-style="normal" data-ratio="9:16" data-length="5">Use template <i data-lucide="arrow-right"></i></button></div>
+    <div class="feature-card"><div class="feature-icon"><i data-lucide="heart"></i></div><h3>Emotional Journey</h3><p>Emotional narration၊ 16:9 format၊ 15-minute recap။</p><button class="btn apply-template" data-style="emotional" data-ratio="16:9" data-length="15">Use template <i data-lucide="arrow-right"></i></button></div>
+    <div class="feature-card"><div class="feature-icon"><i data-lucide="laugh"></i></div><h3>Fun Recap</h3><p>Light humorous tone၊ 9:16 vertical format၊ 5-minute recap။</p><button class="btn apply-template" data-style="funny" data-ratio="9:16" data-length="5">Use template <i data-lucide="arrow-right"></i></button></div>
+    <div class="feature-card"><div class="feature-icon"><i data-lucide="youtube"></i></div><h3>YouTube Standard</h3><p>Standard widescreen format၊ 20-minute recap။</p><button class="btn apply-template" data-style="normal" data-ratio="16:9" data-length="20">Use template <i data-lucide="arrow-right"></i></button></div>
+  </div>
+</section>
+
+<section class="page" id="page-api">
+  <div class="page-head"><div><div class="eyebrow">Developer workspace</div><h1>API Center</h1><p>Backend ချိတ်ဆက်မှု စမ်းသပ်ပြီး API endpoints တွေကို ကြည့်နိုင်ပါတယ်။</p></div><span class="status-pill" id="apiStatus"><span class="dot"></span> Not tested</span></div>
+  <div class="grid api-layout">
+    <div class="panel"><div class="panel-head"><div><h3>Backend Configuration</h3><p>Set the base URL for your recap backend.</p></div><i data-lucide="server" style="color:#8eaaff"></i></div>
+      <div class="field"><label for="apiBase">API Base URL</label><input class="input" id="apiBase" type="url" placeholder="https://your-backend.example.com"><div class="hint">URL ကို ဒီ browser ထဲမှာပဲ သိမ်းထားပါမယ်။</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" id="saveApi"><i data-lucide="save"></i> Save URL</button><button class="btn" id="testApi"><i data-lucide="activity"></i> Test connection</button></div>
+      <div class="result-box" id="apiResult" style="display:none;margin-top:15px"></div>
+    </div>
+    <div class="panel"><div class="panel-head"><div><h3>Connection Overview</h3><p>Live status from your configured backend.</p></div></div><div class="setting-row"><div><b>Base URL</b><span id="apiUrlLabel">Not configured</span></div><i data-lucide="link" style="color:#8eaaff"></i></div><div class="setting-row"><div><b>Health endpoint</b><span>/health</span></div><span class="status-tag">GET</span></div><div class="setting-row"><div><b>Recap endpoint</b><span>/recap</span></div><span class="status-tag">POST</span></div><div class="setting-row"><div><b>Job status</b><span>/status/{job_id}</span></div><span class="status-tag">GET</span></div></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><div class="panel-head"><div><h3>API Endpoint Reference</h3><p>Routes currently expected by this frontend. These are not API keys.</p></div><button class="btn" id="copyApiDocs"><i data-lucide="copy"></i> Copy routes</button></div>
+    <div class="endpoint"><span class="method">GET</span><code>/health</code><span>Backend health check</span></div>
+    <div class="endpoint"><span class="method">POST</span><code>/recap</code><span>Create recap job</span></div>
+    <div class="endpoint"><span class="method get">GET</span><code>/status/{job_id}</code><span>Read job progress</span></div>
+    <div class="endpoint"><span class="method get">GET</span><code>/download/{job_id}</code><span>Download rendered video</span></div>
+  </div>
+  <div class="grid api-layout" style="margin-top:16px"><div class="panel"><div class="panel-head"><div><h3>Example Request</h3><p>POST /recap · application/json</p></div><button class="btn" id="copyRequest"><i data-lucide="copy"></i> Copy</button></div><pre class="code" id="requestCode">{
+  "link": "https://example.com/video",
+  "length_min": 10,
+  "language": "my",
+  "voice": "my-MM-ThihaNeural",
+  "speed": "+0%",
+  "style": "normal",
+  "aspect_ratio": "16:9",
+  "subtitles": true,
+  "background_music": false
+}</pre></div>
+    <div class="panel"><div class="panel-head"><div><h3>Security Notes</h3><p>Keep backend credentials private.</p></div><i data-lucide="shield-check" style="color:#72dcb5"></i></div><p style="font-size:11px;color:var(--muted);margin:0 0 12px">Gemini API keys and other secrets must stay on your backend environment. Do not put private API keys in this public frontend or commit them to GitHub.</p><p style="font-size:11px;color:var(--muted);margin:0">API key creation and user authentication are not enabled in the current backend. This page documents and tests the existing routes only.</p></div>
+  </div>
+</section>
+
+<section class="page" id="page-analytics">
+  <div class="page-head"><div><div class="eyebrow">Workspace insights</div><h1>Analytics</h1><p>ဒီ browser ထဲမှာ သိမ်းထားတဲ့ recap တွေရဲ့ အခြေခံစာရင်း။</p></div><button class="btn" id="refreshAnalytics"><i data-lucide="refresh-cw"></i> Refresh data</button></div>
+  <div class="grid stats"><div class="stat-card"><div class="stat-top">Saved videos <span class="stat-icon"><i data-lucide="video"></i></span></div><div class="stat-number" id="analyticsVideos">0</div><div class="stat-foot">Local library records</div></div><div class="stat-card"><div class="stat-top">Projects <span class="stat-icon"><i data-lucide="folder"></i></span></div><div class="stat-number" id="analyticsProjects">0</div><div class="stat-foot">Saved project cards</div></div><div class="stat-card"><div class="stat-top">Landscape <span class="stat-icon"><i data-lucide="monitor"></i></span></div><div class="stat-number" id="analyticsWide">0</div><div class="stat-foot">16:9 recaps</div></div><div class="stat-card"><div class="stat-top">Vertical <span class="stat-icon"><i data-lucide="smartphone"></i></span></div><div class="stat-number" id="analyticsTall">0</div><div class="stat-foot">9:16 recaps</div></div></div>
+  <div class="panel"><div class="panel-head"><div><h3>Recent generated content</h3><p>Most recently saved recaps</p></div></div><div id="analyticsRecent" class="activity-empty">No analytics data yet.</div></div>
+  <p class="hint" style="margin-top:12px">ဤ Analytics သည် browser-local data ကိုသာ ဖတ်သည်။ Server-wide usage metrics မဟုတ်ပါ။</p>
+</section>
+
+<section class="page" id="page-settings">
+  <div class="page-head"><div><div class="eyebrow">Workspace preferences</div><h1>Settings</h1><p>Recap Studio ရဲ့ local preferences တွေကို စီမံပါ။</p></div></div>
+  <div class="grid settings-grid"><div class="panel settings-menu"><button class="active">General</button><button data-go="api">API Connection</button><button data-go="history">Storage & Library</button></div>
+    <div class="panel"><div class="panel-head"><div><h3>General Preferences</h3><p>Browser-based workspace settings</p></div></div>
+      <div class="setting-row"><div><b>Workspace name</b><span>Recap Studio</span></div><span class="status-tag">Personal</span></div>
+      <div class="setting-row"><div><b>Default language</b><span>Default narration language for new recaps</span></div><select class="select" id="defaultLanguage" style="max-width:145px"><option value="my">မြန်မာ</option><option value="en">English</option></select></div>
+      <div class="setting-row"><div><b>Default backend URL</b><span>Stored in this browser</span></div><button class="btn" data-go="api">Configure</button></div>
+      <div class="setting-row"><div><b>Local library</b><span>Saved videos are stored in browser IndexedDB</span></div><button class="btn" data-go="history">Manage</button></div>
+      <div class="setting-row"><div><b>Clear local preferences</b><span>Remove saved backend URL and default language.</span></div><button class="btn danger" id="clearPreferences">Reset</button></div>
+    </div>
+  </div>
+</section>
 </div>
-
+</main>
+</div>
+<div class="toast" id="toast"></div>
 <script>
 const $ = id => document.getElementById(id);
-const speed = $("speed");
-speed.addEventListener("input", () => {
-  const v = +speed.value;
-  $("speedVal").textContent = (v > 0 ? "+" : "") + v + "%";
+const DB_NAME = "MovieRecapLocalDB", DB_STORE = "recaps";
+const PROJECT_KEY = "recapStudioProjects";
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const pages = ["dashboard","creator","projects","history","templates","api","analytics","settings"];
+let activePage = "dashboard";
+let currentHistory = [];
+let apiHealthy = false;
+function notify(message){const el=$("toast");el.textContent=message;el.style.display="block";clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.style.display="none",2600);}
+function iconRefresh(){if(window.lucide)lucide.createIcons();}
+function go(page){if(!pages.includes(page))return;activePage=page;pages.forEach(p=>$("page-"+p).classList.toggle("active",p===page));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("crumb").textContent=({dashboard:"Overview",creator:"Recap Creator",projects:"My Projects",history:"Recap Library",templates:"Templates",api:"API Center",analytics:"Analytics",settings:"Settings"})[page];$("sidebar").classList.remove("open");$("overlay").classList.remove("show");if(page==="history")renderHistory();if(page==="projects")renderProjects();if(page==="analytics")renderAnalytics();window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+$("menuBtn").addEventListener("click",()=>$("sidebar").classList.add("open"));
+$("overlay").addEventListener("click",()=>{$("sidebar").classList.remove("open");$("overlay").classList.remove("show")});
+$("topApi").addEventListener("click",()=>go("api"));$("topSettings").addEventListener("click",()=>go("settings"));
+$("menuBtn").addEventListener("click",()=>$("overlay").classList.add("show"));
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(DB_STORE))req.result.createObjectStore(DB_STORE,{keyPath:"id"});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function getAllRecaps(){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readonly"),req=tx.objectStore(DB_STORE).getAll();req.onsuccess=()=>{db.close();resolve(req.result.sort((a,b)=>b.created-a.created));};req.onerror=()=>{db.close();reject(req.error);};});}
+async function putRecap(item){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).put(item);tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error);};});}
+async function deleteRecap(id){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).delete(id);tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error);};});}
+function getProjects(){try{return JSON.parse(localStorage.getItem(PROJECT_KEY)||"[]");}catch(e){return [];}}
+function saveProjects(items){localStorage.setItem(PROJECT_KEY,JSON.stringify(items));}
+function syncCounts(items){const projects=getProjects();$("historyCount").textContent=items.length;$("projectCount").textContent=projects.length;$("statRecaps").textContent=items.length;$("statProjects").textContent=projects.length;$("statApi").textContent=apiHealthy?"Connected":"Not tested";$("statApiHint").textContent=apiHealthy?"Backend health check passed":"Connect your backend";}
+async function updateDashboard(){try{const items=await getAllRecaps();syncCounts(items);const projects=getProjects();$("recentActivity").innerHTML="";if(!items.length){$("recentActivity").className="activity-empty";$("recentActivity").innerHTML='<i data-lucide="clock-3"></i>No recap activity yet.<br>Your generated videos will appear here.';}else{$("recentActivity").className="";items.slice(0,4).forEach(item=>{const row=document.createElement("div");row.className="endpoint";row.innerHTML='<span class="method">VIDEO</span>';const title=document.createElement("b");title.textContent=item.title||"Movie Recap";title.style.cssText="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";const date=document.createElement("span");date.textContent=new Date(item.created).toLocaleDateString();row.append(title,date);$("recentActivity").append(row);});} }catch(e){$("recentActivity").textContent="Browser storage is not available.";}}
+function selected(name){const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:"";}
+$("speed").addEventListener("input",()=>$("speedValue").textContent=($("speed").value>0?"+":"")+$("speed").value+"%");
+function baseUrl(){return ($("backendUrl").value||$("apiBase").value||"").trim().replace(/\/+$/,"");}
+function setBase(url){$("backendUrl").value=url;$("apiBase").value=url;try{localStorage.setItem("recapBackendUrl",url);}catch(e){}$("apiUrlLabel").textContent=url||"Not configured";}
+function loadPreferences(){let url="";try{url=localStorage.getItem("recapBackendUrl")||"";}catch(e){}setBase(url);let lang="my";try{lang=localStorage.getItem("recapDefaultLanguage")||"my";}catch(e){}$("defaultLanguage").value=lang;$("language").value=lang;}
+$("saveApi").addEventListener("click",()=>{const url=$("apiBase").value.trim().replace(/\/+$/,"");if(url&&!/^https?:\/\//i.test(url)){notify("Please enter a valid http/https URL.");return;}setBase(url);notify(url?"Backend URL saved in this browser.":"Backend URL cleared.");});
+$("testApi").addEventListener("click",async()=>{const url=$("apiBase").value.trim().replace(/\/+$/,"");if(!url){notify("Enter your backend URL first.");return;}setBase(url);$("apiResult").style.display="block";$("apiResult").textContent="Testing /health ...";$("apiStatus").innerHTML='<span class="dot"></span> Checking';try{const response=await fetch(url+"/health",{method:"GET"});if(!response.ok)throw new Error("HTTP "+response.status);const data=await response.json();apiHealthy=!!data.ok;$("apiResult").textContent=apiHealthy?"Connection successful — "+(data.service||"backend")+" is online.":"Backend responded but health status was not OK."; $("apiStatus").innerHTML='<span class="dot"></span> '+(apiHealthy?"Connected":"Response received");}catch(error){apiHealthy=false;$("apiResult").textContent="Connection failed: "+error.message;$("apiStatus").textContent="Offline";}await updateDashboard();});
+$("apiBase").addEventListener("change",()=>setBase($("apiBase").value.trim()));
+$("defaultLanguage").addEventListener("change",()=>{localStorage.setItem("recapDefaultLanguage",$("defaultLanguage").value);$("language").value=$("defaultLanguage").value;notify("Default language saved.");});
+$("clearPreferences").addEventListener("click",()=>{if(!confirm("Reset local preferences? Your saved recap videos will not be deleted."))return;localStorage.removeItem("recapBackendUrl");localStorage.removeItem("recapDefaultLanguage");loadPreferences();apiHealthy=false;updateDashboard();notify("Preferences reset.");});
+$("recapForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const base=baseUrl();if(!base){notify("Connect a backend URL in API Center first.");go("api");return;}
+ setBase(base);
+ const job={link:$("videoLink").value.trim(),length_min:+selected("length"),language:$("language").value,voice:selected("voice"),speed:(+$("speed").value>=0?"+":"")+$("speed").value+"%",style:$("style").value,aspect_ratio:selected("ratio"),subtitles:$("subtitles").checked,background_music:$("backgroundMusic").checked};
+ const btn=$("generateBtn"),box=$("resultBox"),msg=$("resultMessage"),video=$("resultVideo"),download=$("downloadLink");
+ box.style.display="block";video.style.display="none";download.style.display="none";$("progressTrack").style.display="block";btn.disabled=true;btn.innerHTML='<i data-lucide="loader-circle"></i> Processing…';iconRefresh();
+ try{
+   msg.textContent="Connecting to backend…";
+   const response=await fetch(base+"/recap",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(job)});
+   const data=await response.json();if(!response.ok||data.error)throw new Error(data.error||"Backend request failed");
+   let complete=false;
+   while(!complete){await sleep(4000);const statusResponse=await fetch(base+"/status/"+data.id);const status=await statusResponse.json();if(!statusResponse.ok||status.error)throw new Error(status.error||"Could not read job status");msg.textContent=status.status||"Processing…";if(status.done){complete=true;video.src=base+"/download/"+data.id;video.style.display="block";download.href=base+"/download/"+data.id+"?dl=1";download.style.display="inline-block";msg.textContent="Video generated. Saving to your library…";const fileResponse=await fetch(base+"/download/"+data.id);if(!fileResponse.ok)throw new Error("Video was generated but could not be saved.");const blob=await fileResponse.blob();await putRecap({id:data.id,title:"Movie Recap "+new Date().toLocaleString(),created:Date.now(),ratio:job.aspect_ratio,blob});$("progressTrack").style.display="none";msg.textContent="Completed successfully. Your recap is saved in Recap Library.";await updateDashboard();notify("Recap generated and saved.");}}
+ }catch(error){msg.textContent="Failed: "+error.message;$("progressTrack").style.display="none";notify("Recap generation failed.");}
+ btn.disabled=false;btn.innerHTML='<i data-lucide="sparkles"></i> Generate Movie Recap';iconRefresh();
 });
-try { $("api").value = localStorage.getItem("api") || ""; } catch (e) {}
-
-const radio = n => document.querySelector(`input[name=${n}]:checked`).value;
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const DB_NAME = "MovieRecapLocalDB";
-const DB_STORE = "recaps";
-function openHistoryDB(){
-  return new Promise((resolve,reject)=>{
-    const req=indexedDB.open(DB_NAME,1);
-    req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE,{keyPath:"id"});};
-    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
-  });
-}
-async function historyPut(item){
-  const db=await openHistoryDB();
-  return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).put(item);tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error);};});
-}
-async function historyAll(){
-  const db=await openHistoryDB();
-  return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readonly");const req=tx.objectStore(DB_STORE).getAll();req.onsuccess=()=>{db.close();resolve(req.result.sort((a,b)=>b.created-a.created));};req.onerror=()=>{db.close();reject(req.error);};});
-}
-async function historyDelete(id){
-  const db=await openHistoryDB();
-  return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).delete(id);tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error);};});
-}
-function showTab(which){
-  const history=which==="history";
-  $("f").style.display=history?"none":"block";
-  $("out").style.display=history?"none":$("out").style.display;
-  $("historyPanel").style.display=history?"block":"none";
-  $("homeTab").classList.toggle("active",!history);
-  $("historyTab").classList.toggle("active",history);
-  if(history)renderHistory();
-}
-$("homeTab").addEventListener("click",()=>showTab("home"));
-$("historyTab").addEventListener("click",()=>showTab("history"));
-$("refreshHistory").addEventListener("click",renderHistory);
-async function renderHistory(){
-  const grid=$("historyGrid");
-  try{
-    const items=await historyAll();
-    $("historyCount").textContent=items.length;
-    if(!items.length){grid.innerHTML='<div class="empty-history" style="grid-column:1/-1">သိမ်းထားတဲ့ Recap မရှိသေးပါ။<br>ပထမဆုံး Video တစ်ခု Generate လုပ်ပါ။</div>';return;}
-    grid.innerHTML="";
-    for(const item of items){
-      const card=document.createElement("article");card.className="history-card";
-      const thumb=document.createElement("div");thumb.className="history-thumb";thumb.textContent="▶";
-      const info=document.createElement("div");info.className="history-info";
-      const title=document.createElement("div");title.className="history-title";title.textContent=item.title||"Movie Recap";
-      const meta=document.createElement("div");meta.className="history-meta";meta.textContent=new Date(item.created).toLocaleString()+" · "+item.ratio;
-      const actions=document.createElement("div");actions.className="history-actions";
-      const watch=document.createElement("button");watch.textContent="Watch";watch.onclick=()=>playHistory(item.id);
-      const rename=document.createElement("button");rename.textContent="Rename";rename.onclick=async()=>{const name=prompt("Recap နာမည်အသစ်ထည့်ပါ",item.title||"Movie Recap");if(name&&name.trim()){item.title=name.trim();await historyPut(item);renderHistory();}};
-      const remove=document.createElement("button");remove.textContent="Delete";remove.onclick=async()=>{if(confirm("ဒီ History ကို ဖျက်မှာ သေချာပါသလား။")){await historyDelete(item.id);renderHistory();}};
-      actions.append(watch,rename,remove);info.append(title,meta,actions);card.append(thumb,info);grid.append(card);
-    }
-  }catch(err){grid.innerHTML='<div class="empty-history" style="grid-column:1/-1">History ဖွင့်မရပါ: '+String(err.message||err)+'</div>';}
-}
-async function playHistory(id){
-  const items=await historyAll();const item=items.find(x=>x.id===id);if(!item)return;
-  const old=$("historyPlayer");if(old)old.remove();
-  const player=document.createElement("div");player.id="historyPlayer";player.className="card";
-  const heading=document.createElement("strong");heading.textContent=item.title||"Movie Recap";
-  const video=document.createElement("video");video.controls=true;video.playsInline=true;video.style.cssText="width:100%;border-radius:10px;margin-top:10px";video.src=URL.createObjectURL(item.blob);
-  const close=document.createElement("button");close.textContent="Close";close.style.cssText="margin-top:8px;padding:8px 12px;background:#29212a;color:white;border:1px solid var(--line);border-radius:8px";close.onclick=()=>{URL.revokeObjectURL(video.src);player.remove();};
-  player.append(heading,video,close);$("historyPanel").prepend(player);video.play().catch(()=>{});
-}
-async function saveRecapLocally(id,base,job){
-  const response=await fetch(base+"/download/"+id);
-  if(!response.ok)throw new Error("Video ဖိုင်ကို သိမ်းမရပါ ("+response.status+")");
-  const blob=await response.blob();
-  if(!blob.size)throw new Error("Video ဖိုင်အလွတ်ဖြစ်နေပါတယ်");
-  const item={id,title:"Movie Recap "+new Date().toLocaleString(),created:Date.now(),ratio:job.aspect_ratio,blob};
-  await historyPut(item);
-  renderHistory();
-}
-
-
-$("f").addEventListener("submit", async e => {
-  e.preventDefault();
-  const base = $("api").value.trim().replace(/\/+$/, "");
-  try { localStorage.setItem("api", base); } catch (e) {}
-  const job = {
-    link: $("link").value.trim(),
-    length_min: +radio("length"),
-    language: $("lang").value,
-    voice: radio("voice"),
-    speed: (+speed.value >= 0 ? "+" : "") + speed.value + "%",
-    style: radio("style"),
-    aspect_ratio: radio("ratio"),
-    subtitles: $("subs").checked,
-    background_music: $("music").checked
-  };
-  const btn = $("btn"), msg = $("msg"), vid = $("vid"), dl = $("dl");
-  $("out").style.display = "block";
-  vid.style.display = "none"; dl.style.display = "none";
-  btn.disabled = true; btn.textContent = "လုပ်ဆောင်နေပါတယ်...";
-  try {
-    msg.textContent = "Backend ကို ဆက်သွယ်နေ...";
-    const r = await fetch(base + "/recap", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(job)});
-    const d = await r.json();
-    if (!r.ok || d.error) throw new Error(d.error || "Server error");
-    while (true) {
-      await sleep(4000);
-      const s = await (await fetch(base + "/status/" + d.id)).json();
-      if (s.error) throw new Error(s.error);
-      msg.textContent = s.status;
-      if (s.done) {
-        vid.src = base + "/download/" + d.id; vid.style.display = "block";
-        dl.href = base + "/download/" + d.id + "?dl=1"; dl.style.display = "inline-block";
-        msg.textContent = "ပြီးပါပြီ။ History ထဲမှာ သိမ်းနေပါတယ်...";
-        try { await saveRecapLocally(d.id, base, job); msg.textContent = "အောင်မြင်ပါပြီ။ Video ကို History ထဲမှာ သိမ်းပြီးပါပြီ။"; }
-        catch (saveErr) { msg.textContent = "Video ထုတ်ပြီးပါပြီ၊ ဒါပေမဲ့ History ထဲသိမ်းမရပါ: " + saveErr.message; }
-        break;
-      }
-    }
-  } catch (err) {
-    msg.textContent = "မအောင်မြင်ပါ: " + err.message;
-  }
-  btn.disabled = false; btn.textContent = "Recap ထုတ်မယ်";
-});
+async function renderHistory(){const grid=$("historyGrid");try{currentHistory=await getAllRecaps();const query=($("historySearch").value||"").toLowerCase();const items=currentHistory.filter(x=>(x.title||"").toLowerCase().includes(query));$("historyTotal").textContent=items.length+" recaps";grid.innerHTML="";if(!items.length){grid.innerHTML='<div class="empty"><i data-lucide="film"></i>No saved recaps found.</div>';iconRefresh();return;}items.forEach(item=>{const card=document.createElement("article");card.className="history-card";const thumb=document.createElement("div");thumb.className="history-thumb";const play=document.createElement("i");play.setAttribute("data-lucide","play-circle");thumb.append(play);const info=document.createElement("div");info.className="history-info";const title=document.createElement("div");title.className="history-title";title.textContent=item.title||"Movie Recap";const meta=document.createElement("div");meta.className="history-meta";meta.textContent=new Date(item.created).toLocaleString()+" · "+(item.ratio||"16:9");const actions=document.createElement("div");actions.className="history-actions";const watch=document.createElement("button");watch.textContent="Watch";watch.onclick=()=>playHistory(item);const rename=document.createElement("button");rename.textContent="Rename";rename.onclick=async()=>{const name=prompt("Enter a new recap name:",item.title||"Movie Recap");if(name&&name.trim()){item.title=name.trim();await putRecap(item);renderHistory();updateDashboard();}};const remove=document.createElement("button");remove.textContent="Delete";remove.onclick=async()=>{if(confirm("Delete this saved recap?")){await deleteRecap(item.id);renderHistory();updateDashboard();}};actions.append(watch,rename,remove);info.append(title,meta,actions);card.append(thumb,info);grid.append(card);});iconRefresh();}catch(error){grid.innerHTML='<div class="empty">Library could not be loaded: '+error.message+'</div>';}}
+function playHistory(item){const panel=$("historyPlayer");panel.style.display="block";panel.innerHTML="";const heading=document.createElement("div");heading.className="panel-head";const title=document.createElement("h3");title.textContent=item.title||"Movie Recap";const close=document.createElement("button");close.className="btn";close.textContent="Close";close.onclick=()=>{const v=panel.querySelector("video");if(v)URL.revokeObjectURL(v.src);panel.style.display="none";};heading.append(title,close);const video=document.createElement("video");video.controls=true;video.playsInline=true;video.style.cssText="width:100%;max-height:480px;border-radius:12px;background:#000";video.src=URL.createObjectURL(item.blob);panel.append(heading,video);video.play().catch(()=>{});}
+$("refreshHistory").addEventListener("click",renderHistory);$("historySearch").addEventListener("input",renderHistory);
+$("newProject").addEventListener("click",()=>{const name=prompt("Project name:");if(!name||!name.trim())return;const items=getProjects();items.unshift({id:Date.now().toString(),name:name.trim(),created:Date.now(),description:"New movie recap project"});saveProjects(items);renderProjects();updateDashboard();notify("Project created.");});
+function renderProjects(){const grid=$("projectGrid"),query=($("projectSearch").value||"").toLowerCase(),items=getProjects().filter(p=>p.name.toLowerCase().includes(query));$("projectTotal").textContent=items.length+" projects";grid.innerHTML="";if(!items.length){grid.innerHTML='<div class="empty"><i data-lucide="folder-open"></i>No projects yet. Create your first project.</div>';iconRefresh();return;}items.forEach(project=>{const card=document.createElement("div");card.className="feature-card";const ico=document.createElement("div");ico.className="feature-icon";ico.innerHTML='<i data-lucide="folder"></i>';const title=document.createElement("h3");title.textContent=project.name;const desc=document.createElement("p");desc.textContent=project.description+" · "+new Date(project.created).toLocaleDateString();const actions=document.createElement("div");actions.style.cssText="display:flex;gap:7px";const open=document.createElement("button");open.className="btn";open.textContent="Open creator";open.onclick=()=>go("creator");const remove=document.createElement("button");remove.className="btn danger";remove.textContent="Delete";remove.onclick=()=>{if(confirm("Delete this project?")){saveProjects(getProjects().filter(x=>x.id!==project.id));renderProjects();updateDashboard();}};actions.append(open,remove);card.append(ico,title,desc,actions);grid.append(card);});iconRefresh();}
+$("projectSearch").addEventListener("input",renderProjects);
+document.querySelectorAll(".apply-template").forEach(button=>button.addEventListener("click",()=>{const data=button.dataset;const length=document.querySelector('input[name="length"][value="'+data.length+'"]');const ratio=document.querySelector('input[name="ratio"][value="'+data.ratio+'"]');if(length)length.checked=true;if(ratio)ratio.checked=true;$("style").value=data.style;go("creator");notify("Template applied to Recap Creator.");}));
+async function renderAnalytics(){const items=await getAllRecaps(),projects=getProjects();$("analyticsVideos").textContent=items.length;$("analyticsProjects").textContent=projects.length;$("analyticsWide").textContent=items.filter(x=>x.ratio==="16:9").length;$("analyticsTall").textContent=items.filter(x=>x.ratio==="9:16").length;const target=$("analyticsRecent");target.innerHTML="";if(!items.length){target.className="activity-empty";target.textContent="No analytics data yet.";return;}target.className="";items.slice(0,6).forEach(item=>{const row=document.createElement("div");row.className="endpoint";const method=document.createElement("span");method.className="method";method.textContent="SAVED";const title=document.createElement("b");title.textContent=item.title||"Movie Recap";title.style.fontSize="11px";const date=document.createElement("span");date.textContent=new Date(item.created).toLocaleDateString();row.append(method,title,date);target.append(row);});}
+$("refreshAnalytics").addEventListener("click",renderAnalytics);
+$("copyRequest").addEventListener("click",()=>copyText($("requestCode").textContent));
+$("copyApiDocs").addEventListener("click",()=>copyText("GET /health\nPOST /recap\nGET /status/{job_id}\nGET /download/{job_id}"));
+async function copyText(value){try{await navigator.clipboard.writeText(value);notify("Copied to clipboard.");}catch(e){notify("Clipboard permission unavailable.");}}
+loadPreferences();iconRefresh();updateDashboard();renderProjects();
 </script>
 </body>
 </html>
